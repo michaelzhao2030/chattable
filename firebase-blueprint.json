@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user-specific data like learned phrases and played videos.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique ID of the user." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "photoURL": { "type": "string", "description": "The user's profile photo URL." },
+        "learnedPhrases": { "type": "array", "items": { "type": "string" }, "description": "List of IDs of phrases the user has learned." },
+        "playedVideos": { "type": "array", "items": { "type": "string" }, "description": "List of IDs of videos the user has played." },
+        "lastSyncTime": { "type": "number", "description": "The last time the user synced content from the sheet." }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles stored by their UID."
+    }
+  }
+}

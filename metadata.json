@@ -1,0 +1,5 @@
+{
+  "name": "Chattable Daily",
+  "description": "Learn daily English phrases and listen to the latest Chattable podcast episodes.",
+  "requestFramePermissions": ["notifications"]
+}
